@@ -15,6 +15,16 @@ const config = { logLevel: "silent" } as const;
 const apps: Awaited<ReturnType<typeof buildApp>>[] = [];
 const temporaryWebRoots: string[] = [];
 
+it("allows the Firebase Google popup loader in the production script policy", async () => {
+  const app = await makeApp();
+  const response = await app.inject({ method: "GET", url: "/health/live" });
+  const policy = String(response.headers["content-security-policy"]);
+  expect(policy).toContain(
+    "script-src 'self' https://www.gstatic.com https://apis.google.com",
+  );
+  expect(policy).not.toContain("'unsafe-eval'");
+});
+
 async function makeApp(
   checkDatabase = async () => {},
 ): Promise<Awaited<ReturnType<typeof buildApp>>> {

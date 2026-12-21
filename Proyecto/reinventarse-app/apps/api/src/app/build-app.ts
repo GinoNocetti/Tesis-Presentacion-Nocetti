@@ -170,7 +170,7 @@ export async function buildApp(dependencies: AppDependencies) {
         ],
         "img-src": ["'self'", "data:", "https://storage.googleapis.com"],
         "object-src": ["'none'"],
-        "script-src": ["'self'", "https://www.gstatic.com"],
+        "script-src": ["'self'", "https://www.gstatic.com", "https://apis.google.com"],
         "style-src": ["'self'", "'unsafe-inline'"],
       },
     },
