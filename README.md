@@ -16,4 +16,8 @@ La primera entrega incorpora el sistema. Las demás carpetas se completarán en 
 
 ## Accesos al sistema desplegado
 
-Se incorporarán los enlaces de Gestión, del Portal de proveedoras y de la Tienda cuando el despliegue esté disponible.
+- [Gestión](https://reinventarse-tesis.pages.dev/gestion)
+- [Portal de proveedoras](https://reinventarse-tesis.pages.dev/portal)
+- [Tienda](https://reinventarse-tesis.pages.dev/tienda)
+
+Frontend en Cloudflare Pages; API y PostgreSQL 17 en Render Free. La base gratuita vence el 20/01/2027 y debe respaldarse antes. La instancia comienza con una base nueva y acceso administrativo autorizado; no incluye una restauración de la demostración local. Las imágenes quedan pendientes de configurar. Consultá la [configuración y verificación del despliegue](Proyecto/reinventarse-app/INSTALACION.md#despliegue-de-la-tesis-render-y-cloudflare-pages).
