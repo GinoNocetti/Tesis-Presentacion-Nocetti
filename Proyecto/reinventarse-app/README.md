@@ -58,6 +58,14 @@ F11 incorpora `/tienda/carrito` y `/gestion/pedidos`, con concreción total o pa
 - `npm run f03:media:recover` limpia objetos huérfanos/anteriores con la cola idempotente. El comando actual requiere acceso limitado a Cloud Storage; no ejecutarlo en UAT local ni cambiar recursos sin autorización.
 - `SEC-F00-01` continúa como riesgo residual aceptado solo para pruebas sintéticas en el proyecto Firebase anterior. No se reutiliza el proyecto afectado ni se habilitan usuarios reales, contraseñas reales o producción.
 
+### Google Analytics del catálogo desplegado
+
+- Activar el envío de visitas y vistas de prendas con `F10_GA_NAVIGATION_ENABLED=true`, `F08_GA_MEASUREMENT_ID` y `F08_GA_MP_SECRET`. El secreto se guarda solo en la API. La navegación pública mantiene el identificador de sesión en memoria y respeta Do Not Track.
+- `F10_GA_TEST_NAVIGATION=true` conserva su restricción a perfiles locales sin producción. No combinar ambos modos. La activación del catálogo no inicia el envío de ventas históricas.
+- Para mostrar el informe de Gestión, configurar `F08_GA_PROPERTY_ID`, `F08_GA_CREDENTIALS_FILE` y `F08_GA_CATALOG_AVAILABLE_FROM` (fecha inicial de medición en formato `AAAA-MM-DD`). En Render, `GA_CREDENTIALS_BASE64` permite que el arranque prepare automáticamente el archivo de credenciales y `F08_GA_CREDENTIALS_FILE`.
+- La cuenta de servicio necesita acceso Lector a la propiedad y la Google Analytics Data API habilitada en su proyecto. El informe requiere la dimensión personalizada de evento `rv_item_id`.
+- Google Analytics puede demorar en procesar los eventos. El informe distingue configuración pendiente, datos incompletos y períodos consolidados; no reconstruye visitas a partir del inventario o de las ventas de demostración.
+
 ## Estado y límites
 
 Los informes y evidencias de fase se conservan en el workspace de tesis. F09 quedó cerrada el 02/12/2026 en desarrollo, validación funcional y aceptación visual. El personal habilitado inicia la invitación desde la ficha de la proveedora.

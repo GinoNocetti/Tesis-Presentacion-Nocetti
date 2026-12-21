@@ -35,7 +35,21 @@ services:
       - key: FIREBASE_WEB_APP_ID
         sync: false
       - key: F03_MEDIA_STORAGE_MODE
-        value: disabled
+        value: gcs
+      - key: MEDIA_BUCKET
+        sync: false
+      - key: F10_GA_NAVIGATION_ENABLED
+        sync: false
+      - key: F08_GA_MEASUREMENT_ID
+        sync: false
+      - key: F08_GA_MP_SECRET
+        sync: false
+      - key: F08_GA_PROPERTY_ID
+        sync: false
+      - key: F08_GA_CATALOG_AVAILABLE_FROM
+        sync: false
+      - key: GA_CREDENTIALS_BASE64
+        sync: false
 databases:
   - name: reinventarse-tesis-db
     plan: free

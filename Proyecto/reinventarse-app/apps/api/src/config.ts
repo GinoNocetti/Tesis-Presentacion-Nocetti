@@ -170,14 +170,39 @@ export function loadF08AnalyticsWorker(sending = false) {
   return { url, measurementId, secret, technicalClientId, since: new Date(since) };
 }
 
-export function loadF10Analytics(config: AppConfig) {
-  if (process.env.F10_GA_TEST_NAVIGATION !== "true") return undefined;
-  const measurementId = process.env.F08_GA_MEASUREMENT_ID ?? "";
-  const secret = process.env.F08_GA_MP_SECRET ?? "";
-  if (config.nodeEnv === "production" ||
-    !["127.0.0.1", "localhost", "[::1]"].includes(new URL(config.appOrigin).hostname) ||
-    !/^G-[A-Z0-9]{4,20}$/.test(measurementId) || !/^[A-Za-z0-9_-]{8,160}$/.test(secret))
-    throw new InvalidConfigurationError(["F10_GA_TEST_NAVIGATION", "F08_GA_MEASUREMENT_ID", "F08_GA_MP_SECRET"]);
+export function loadF10Analytics(config: AppConfig, env = process.env) {
+  const enabled = env.F10_GA_NAVIGATION_ENABLED;
+  if (enabled && enabled !== "true" && enabled !== "false") {
+    throw new InvalidConfigurationError(["F10_GA_NAVIGATION_ENABLED"]);
+  }
+  const testing = env.F10_GA_TEST_NAVIGATION === "true";
+  if (!testing && enabled !== "true") return undefined;
+  if (config.f09ExternalTest || (testing && enabled === "true")) {
+    throw new InvalidConfigurationError([
+      "F10_GA_NAVIGATION_ENABLED",
+      "F10_GA_TEST_NAVIGATION",
+    ]);
+  }
+  if (
+    testing &&
+    (config.nodeEnv === "production" ||
+      !["127.0.0.1", "localhost", "[::1]"].includes(
+        new URL(config.appOrigin).hostname,
+      ))
+  ) {
+    throw new InvalidConfigurationError(["F10_GA_TEST_NAVIGATION"]);
+  }
+  const measurementId = env.F08_GA_MEASUREMENT_ID ?? "";
+  const secret = env.F08_GA_MP_SECRET ?? "";
+  if (
+    !/^G-[A-Z0-9]{4,20}$/.test(measurementId) ||
+    !/^[A-Za-z0-9_-]{8,160}$/.test(secret)
+  ) {
+    throw new InvalidConfigurationError([
+      "F08_GA_MEASUREMENT_ID",
+      "F08_GA_MP_SECRET",
+    ]);
+  }
   return { measurementId, secret };
 }
 
