@@ -18,6 +18,8 @@ Antes de solicitar datos de configuración reutilizables, consultar `../configur
 
 ## Requisitos y configuración local
 
+Para la revisión con los mismos datos comerciales que la demostración desplegada, seguir primero la [guía del paquete de base y fotografías](../../Base%20de%20datos/LEEME.md) y luego [INSTALACION.md](INSTALACION.md). El paquete incluye restauración y verificación; las credenciales de Firebase y del almacenamiento se configuran para cada instancia.
+
 - Node.js 24.22.2, npm 11.19.1 y Docker Engine. Para el entorno F03 separado, seguir [`../f03/UAT_GUIDE.md`](../f03/UAT_GUIDE.md); no ejecutar los comandos genéricos de DB mientras `.env` apunte al entorno anterior.
 - Copiar `.env.example` a `.env`. Completar `FIREBASE_WEB_API_KEY` desde la app web `reinventarse-demo-web` del proyecto `reinventarse---demo`; esta clave es configuración pública de Firebase, no una credencial de servidor. No guardar claves privadas en ese archivo ni en el repositorio.
 - En local, `APP_ORIGIN` debe coincidir exactamente con el origen del navegador. Firebase Admin usa Application Default Credentials cuando se prueban llamadas reales al proveedor; nunca usar el proyecto Firebase anterior.

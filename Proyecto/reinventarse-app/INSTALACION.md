@@ -15,16 +15,26 @@ La compilación genera la web en `apps/web/dist`, el servidor en `apps/api/dist`
 
 1. Copiá `.env.example` a `.env`. Para servir la aplicación compilada en `http://localhost:3000`, configurá `NODE_ENV=development`, `APP_ORIGIN=http://localhost:3000` y `WEB_DIST_DIR=apps/web/dist`. Conservá los secretos en tu propia configuración local.
 2. Ejecutá `docker compose up -d db`. Si usás el PostgreSQL de Compose, `DATABASE_URL` debe apuntar a la base local en el puerto 54329. Si usás otra instancia, indicá su URL y mantené una base separada para la demostración.
-3. Para una base nueva, ejecutá `npm run db:migrate` con una conexión que tenga permiso para aplicar las migraciones. Para recuperar la demostración, aplicá primero la sección de restauración sobre una base vacía.
+3. Para revisar el sistema con datos, restaurá el paquete según la sección siguiente y configurá su usuario `f02_app`. Para desarrollar desde una base vacía sin datos, ejecutá `npm run db:migrate` con una conexión que tenga permiso para aplicar las migraciones.
 4. Ejecutá `node --env-file=.env apps/api/dist/server.js`. Comprobá `/health/ready` y abrí `/gestion`, `/portal` o `/tienda` en el mismo origen.
 
 Para desarrollar, ejecutá `npm run dev` con `APP_ORIGIN` configurado al origen de Vite, normalmente `http://localhost:5173`.
 
 ## Recuperar la demostración
 
-Cuando el respaldo esté disponible, extraé el ZIP. Creá una base vacía en PostgreSQL 17 y el rol `f02_app` si aún no existe. Restaurá el archivo con `pg_restore --exit-on-error --no-owner --dbname=NOMBRE_DE_LA_BASE reinventarse-presentacion.dump` mediante una cuenta con permisos de restauración. Usá esa misma base al ejecutar `npm run db:migrate` para comprobar y aplicar migraciones pendientes. La cuenta de ejecución requiere los permisos de aplicación y una credencial propia.
+El archivo `Base de datos/Base-presentacion-Reinventarse.zip`, en la raíz de la tesis, contiene el esquema y los datos de presentación para PostgreSQL 17, las 46 fotos y un restaurador independiente. La [guía de la base](../../Base%20de%20datos/LEEME.md) detalla la extracción, conexión, permisos y verificación para Windows, Linux y macOS.
 
-El respaldo SQL contiene las referencias de las fotos. Conservá las rutas de los objetos al cargar la carpeta `photos` en el almacenamiento privado configurado para la instancia. Verificá al menos una foto de Inventario y otra de Catálogo. Los archivos del respaldo y las fotos se incorporan en la fase siguiente.
+El restaurador crea una base local vacía, importa en una transacción y compara las 47 tablas, 737 filas, 3 secuencias, 25 migraciones y 76 claves foráneas. Verifica también las fotografías y las consultas del rol `f02_app`. No sobrescribe bases que ya tengan objetos. Para conectar la aplicación se habilita ese rol con una contraseña local propia, según la guía.
+
+La copia fue preparada a partir del estado verificado de Render del 21/12/2026. Conserva los datos comerciales y su historial; excluye las sesiones de acceso. Incluye un manifiesto para detectar archivos incompletos o cambios en los datos. Tras restaurar, comprobar la versión sin modificar el esquema:
+
+```powershell
+node --env-file=.env --import tsx apps/api/src/migrate.ts --check
+```
+
+Las migraciones crean la estructura; el ZIP aporta los datos. No se necesitan las credenciales de PostgreSQL de Render para recuperar esta copia. Las credenciales de los servicios de cada instancia se configuran por separado.
+
+PostgreSQL contiene las referencias a las fotos. Conservá las rutas `inventory/...` al cargar el contenido de `photos` en el almacenamiento privado configurado. El servidor general admite Google Cloud Storage o Supabase; copiar la carpeta al disco no habilita por sí solo su lectura desde la aplicación.
 
 ## Credenciales e integraciones
 
@@ -36,7 +46,7 @@ El respaldo SQL contiene las referencias de las fotos. Conservá las rutas de lo
 | Fotografías                     | `F03_MEDIA_STORAGE_MODE` admite almacenamiento privado en Google Cloud Storage (`MEDIA_BUCKET`) o Supabase Storage (grupo de variables `SUPABASE_*` y `F03_SUPABASE_PROJECT_REF`). El modo de memoria es temporal en desarrollo.                                                                                                                                                                                                                                                                                              |
 | Analítica de catálogo           | `F08_GA_PROPERTY_ID`, `F08_GA_CREDENTIALS_FILE` y `F08_GA_CATALOG_AVAILABLE_FROM`. Los reportes internos consultan PostgreSQL y la analítica de visitas depende de GA4.                                                                                                                                                                                                                                                                                                                                                       |
 
-La configuración para la defensa usa un arranque local específico con fotos en disco, buzón simulado y acceso acotado a servicios externos. Ese arranque depende de recursos privados de quien lo administra. Los archivos de credenciales, invitaciones y sesiones se suministran únicamente al operador autorizado mediante el mecanismo del servicio. El acceso del tribunal al sistema completo deberá verificarse en una instancia de demostración con sus permisos antes de la entrega final.
+Los scripts históricos `thesis-presentation.*` usan fotos en disco y recursos privados del entorno original. Para restaurar la base de esta entrega, usar el ZIP y su guía. El servidor general necesita la configuración Firebase y del almacenamiento de la instancia. El acceso del tribunal a Gestión requiere una cuenta Google autorizada; las claves de servidor se suministran al operador por separado y no se incluyen en el paquete de datos.
 
 ## Despliegue de la tesis: Render y Cloudflare Pages
 
@@ -50,7 +60,7 @@ El arranque `scripts/render-start.mjs` permite ejecutar las migraciones explíci
 
 Solo si la base no tiene personal, `F02_BOOTSTRAP_EMAIL` provisiona la primera Socia con identidad Google verificada en Firebase. No se cargan fixtures ni datos comerciales automáticamente. Quitar esa variable después de la inicialización.
 
-Las credenciales existentes pueden inyectarse como secretos `FIREBASE_CREDENTIALS_BASE64`, `GMAIL_CREDENTIALS_BASE64` y `GA_CREDENTIALS_BASE64`. Base64 es transporte, no cifrado: los valores requieren la misma protección que el archivo original. El arranque los materializa con permisos privados en archivos temporales fuera del repositorio y no los pasa como variables al servidor. Gmail requiere además `F09_GMAIL_SENDER`, `F11_GMAIL_SENDER` y `F11_ORDERS_MAIL_MODE=gmail`. No habilitar navegación GA de ensayo en producción. Las imágenes quedan deshabilitadas hasta decidir y configurar su proveedor.
+Las credenciales existentes pueden inyectarse como secretos `FIREBASE_CREDENTIALS_BASE64`, `GMAIL_CREDENTIALS_BASE64` y `GA_CREDENTIALS_BASE64`. Base64 es transporte, no cifrado: los valores requieren la misma protección que el archivo original. El arranque los materializa con permisos privados en archivos temporales fuera del repositorio y no los pasa como variables al servidor. Gmail requiere además `F09_GMAIL_SENDER`, `F11_GMAIL_SENDER` y `F11_ORDERS_MAIL_MODE=gmail`. Las imágenes del despliegue usan `F03_MEDIA_STORAGE_MODE=gcs` y `MEDIA_BUCKET`. La navegación de Analytics se habilita con `F10_GA_NAVIGATION_ENABLED=true`, su identificador de medición y el secreto de Measurement Protocol. `F10_GA_TEST_NAVIGATION` queda reservado al ensayo local y no se combina con la habilitación del despliegue.
 
 Verificar `/health/ready` directamente en Render, las rutas `/gestion`, `/portal` y `/tienda` en Pages, y la respuesta de `/api` a través de Pages. Comprobar el acceso autenticado con una cuenta autorizada antes de dar el despliegue por validado.
 
