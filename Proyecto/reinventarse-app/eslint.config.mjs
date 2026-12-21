@@ -5,6 +5,10 @@ import tseslint from "typescript-eslint";
 
 export default tseslint.config(
   {
+    files: ["functions/**/*.js"],
+    languageOptions: { globals: globals.worker },
+  },
+  {
     ignores: ["**/dist/**", "**/node_modules/**", "**/coverage/**"],
   },
   eslint.configs.recommended,

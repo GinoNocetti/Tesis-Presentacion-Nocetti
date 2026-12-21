@@ -1,0 +1,45 @@
+services:
+  - type: web
+    name: reinventarse-tesis-api
+    runtime: docker
+    plan: free
+    region: ohio
+    rootDir: Proyecto/reinventarse-app
+    dockerfilePath: ./Dockerfile
+    dockerCommand: node scripts/render-start.mjs
+    healthCheckPath: /health/ready
+    autoDeployTrigger: "off"
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: DATABASE_SSL_MODE
+        value: require
+      - key: DATABASE_URL
+        fromDatabase:
+          name: reinventarse-tesis-db
+          property: connectionString
+      - key: DATABASE_APP_PASSWORD
+        generateValue: true
+      - key: SESSION_CSRF_SECRET
+        generateValue: true
+      - key: RUN_DATABASE_MIGRATIONS
+        value: "true"
+      - key: APP_ORIGIN
+        sync: false
+      - key: FIREBASE_PROJECT_ID
+        value: reinventarse---demo
+      - key: FIREBASE_WEB_API_KEY
+        sync: false
+      - key: FIREBASE_WEB_APP_ID
+        sync: false
+      - key: F03_MEDIA_STORAGE_MODE
+        value: disabled
+databases:
+  - name: reinventarse-tesis-db
+    plan: free
+    region: ohio
+    postgresMajorVersion: "17"
+    databaseName: reinventarse_tesis
+    ipAllowList: []
