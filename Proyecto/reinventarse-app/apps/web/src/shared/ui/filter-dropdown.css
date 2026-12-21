@@ -1,0 +1,106 @@
+.filter-dropdown,
+.f03-supplier-lookup__popup {
+  --filter-menu-padding: 0.4rem;
+  --filter-menu-radius: 0.65rem;
+  --filter-menu-option-gap: 0.2rem;
+  --filter-menu-option-radius: 0.4rem;
+  --filter-menu-option-padding: 0.5rem 0.65rem;
+  --filter-menu-shadow: 0 0.6rem 1.8rem var(--color-shadow-floating);
+}
+
+@supports (appearance: base-select) and selector(::picker(select)) {
+  select.filter-dropdown,
+  select.filter-dropdown::picker(select) {
+    appearance: base-select;
+  }
+
+  select.filter-dropdown {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    text-align: start;
+  }
+
+  select.filter-dropdown:disabled {
+    background: var(--color-surface-neutral);
+    color: var(--color-text-muted);
+  }
+
+  select.filter-dropdown::picker-icon {
+    margin-inline-start: auto;
+    color: var(--color-brand-text);
+    transition: rotate 160ms ease;
+  }
+
+  select.filter-dropdown:open::picker-icon {
+    rotate: 180deg;
+  }
+
+  select.filter-dropdown::picker(select) {
+    /* The picker stays in the browser's top layer and uses its viewport edge fallbacks. */
+    max-block-size: min(15rem, 45dvh);
+    max-inline-size: calc(100vi - 1rem);
+    margin-block: 0.25rem;
+    padding: var(--filter-menu-padding);
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border-control) transparent;
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--filter-menu-radius);
+    background: var(--color-surface-raised);
+    box-shadow: var(--filter-menu-shadow);
+    color: var(--color-text);
+    font: inherit;
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      opacity 160ms ease,
+      display 160ms allow-discrete,
+      overlay 160ms allow-discrete;
+  }
+
+  select.filter-dropdown:open::picker(select) {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  @starting-style {
+    select.filter-dropdown:open::picker(select) {
+      opacity: 0;
+    }
+  }
+
+  select.filter-dropdown option {
+    min-block-size: 2.75rem;
+    padding: var(--filter-menu-option-padding);
+    border-radius: var(--filter-menu-option-radius);
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
+  select.filter-dropdown option + option {
+    margin-block-start: var(--filter-menu-option-gap);
+  }
+
+  select.filter-dropdown
+    option:not(:disabled):is(:checked, :hover, :focus-visible) {
+    background: var(--color-selection-surface);
+    color: var(--color-brand-text);
+  }
+
+  select.filter-dropdown option:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: -2px;
+  }
+
+  select.filter-dropdown option::checkmark {
+    color: var(--color-brand-text);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    select.filter-dropdown::picker-icon,
+    select.filter-dropdown::picker(select) {
+      transition: none;
+    }
+  }
+}

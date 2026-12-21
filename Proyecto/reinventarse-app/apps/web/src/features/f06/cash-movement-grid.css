@@ -1,0 +1,170 @@
+.cash-movement-grid thead [data-column="kind"] {
+  inline-size: 16%;
+}
+
+.cash-movement-grid thead [data-column="method"] {
+  inline-size: 14%;
+}
+
+.cash-movement-grid thead [data-column="concept"] {
+  inline-size: 21%;
+}
+
+.cash-movement-grid thead [data-column="reference"] {
+  inline-size: 12%;
+}
+
+.cash-movement-grid thead [data-column="date"] {
+  inline-size: 13%;
+}
+
+.cash-movement-grid thead [data-column="actor"] {
+  inline-size: 11%;
+}
+
+.cash-movement-grid thead [data-column="amount"] {
+  inline-size: 13%;
+}
+
+.cash-movement-grid .state-pill {
+  max-inline-size: 100%;
+  white-space: normal;
+}
+
+.cash-movement-grid .cash-entries-badges:not(:empty) {
+  margin-block-start: 0.25rem;
+}
+
+.cash-movement-grid .movement-reference {
+  color: var(--color-link);
+  text-decoration: underline;
+}
+
+.cash-grid__concept p {
+  margin: 0;
+}
+
+.cash-grid__method .administrative-icon,
+.cash-grid__actor-prefix {
+  display: none;
+}
+
+@container (width < 43rem) {
+  .cash-movement-grid tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 57%) minmax(0, 1fr);
+    grid-template-areas:
+      "kind amount"
+      "method method"
+      "concept concept"
+      "reference date"
+      "actor actor";
+    align-items: start;
+    padding: 0.75rem 0.7rem;
+  }
+
+  .cash-movement-grid tbody [data-column="kind"] {
+    grid-area: kind;
+    padding-inline-end: 0.45rem;
+  }
+
+  .cash-movement-grid tbody [data-column="amount"] {
+    grid-area: amount;
+  }
+
+  .cash-movement-grid tbody [data-column="method"] {
+    grid-area: method;
+    margin-block-start: 0.35rem;
+  }
+
+  .cash-grid__method {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 600;
+  }
+
+  .cash-grid__method .administrative-icon {
+    display: block;
+    flex: none;
+    inline-size: 1rem;
+    block-size: 1rem;
+    color: var(--color-brand-text);
+  }
+
+  .cash-movement-grid tbody [data-column="concept"] {
+    grid-area: concept;
+    margin-block-start: 0.25rem;
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+  }
+
+  .cash-movement-grid
+    tbody
+    :is([data-column="reference"], [data-column="date"]) {
+    align-self: stretch;
+    margin-block-start: 0.55rem;
+    padding-block-start: 0.45rem;
+    border-block-start: 1px solid var(--color-border-subtle);
+    font-size: 0.85rem;
+  }
+
+  .cash-movement-grid tbody [data-column="reference"] {
+    grid-area: reference;
+    padding-inline-end: 0.5rem;
+  }
+
+  .cash-movement-grid tbody [data-column="date"] {
+    grid-area: date;
+    padding-inline-start: 0.55rem;
+    border-inline-start: 1px solid var(--color-border-subtle);
+  }
+
+  .cash-movement-grid tbody [data-column="actor"] {
+    grid-area: actor;
+    margin-block-start: 0.45rem;
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+  }
+
+  .cash-grid__actor-prefix {
+    display: inline;
+  }
+
+  .cash-movement-grid
+    tbody
+    :is([data-column="concept"], [data-column="actor"]):has(.cash-grid__empty) {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+@container list-workspace (53rem < width < 65rem) {
+  [data-cash-format="grid"].list-workspace__grid,
+  [data-cash-format="grid"].list-workspace__grid:has(
+      > .list-workspace__panel[data-open="true"]
+    ) {
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 0;
+  }
+
+  [data-cash-format="grid"] > .list-workspace__panel {
+    grid-column: 1;
+  }
+
+  [data-cash-format="grid"] > .list-workspace__panel[data-open="true"] > div {
+    padding-block-end: 0.75rem;
+  }
+
+  [data-cash-format="grid"] > .list-workspace__panel > div > .list-panel {
+    justify-self: stretch;
+    inline-size: auto;
+  }
+
+  [data-cash-format="grid"] > .list-workspace__results {
+    grid-row: 3;
+  }
+}

@@ -1,0 +1,57 @@
+:root {
+  /* Marca y sus roles de interacción */
+  --color-brand: #285d48;
+  --color-brand-hover: #1d4937;
+  --color-brand-text: #244c3b;
+  --color-brand-soft: #e5eee8;
+  --color-on-brand: var(--color-text-inverse);
+  --color-action-primary: var(--color-brand);
+  --color-action-primary-hover: var(--color-brand-hover);
+  --color-action-primary-text: var(--color-on-brand);
+  --color-selection-accent: var(--color-brand);
+  --color-selection-surface: var(--color-brand-soft);
+  --color-link: var(--color-brand-text);
+
+  /* Superficies, texto y contornos */
+  --color-canvas: #f5f2eb;
+  --color-surface: #fffefa;
+  --color-surface-raised: #ffffff;
+  --color-surface-subdued: #fbfcfa;
+  --color-surface-hover: #fbfdfb;
+  --color-surface-neutral: #f3f4f2;
+  --color-text: #24332c;
+  --color-text-muted: #58675f;
+  --color-text-inverse: var(--color-surface-raised);
+  --color-surface-inverse: var(--color-text);
+  --color-border-subtle: #d8ded8;
+  --color-border-hover: #a9b9ae;
+  --color-border-control: #78867d;
+  --color-focus: #196c9b;
+  --color-focus-on-dark: #f2cf66;
+
+  /* Significado funcional, independiente de la marca */
+  --color-success-text: #24523d;
+  --color-success-surface: #eaf5ed;
+  --color-warning-accent: #8a641d;
+  --color-warning-surface: #fffaf0;
+  --color-warning-border: #d7bd85;
+  --color-error-text: #9a352e;
+  --color-error-surface: #f8e8e5;
+  --color-info-accent: #185c87;
+  --color-info-surface: #e7f1f6;
+  --color-indicator-violet: #715786;
+  --color-indicator-violet-surface: #f0eaf5;
+  --color-action-danger: #8a2c26;
+  --color-action-danger-hover: #6d211c;
+
+  /* Decoración, sombras y capas */
+  --color-decorative-surface: #f6e9cf;
+  --color-decorative-text: #6e4d16;
+  --color-shadow-card: #24332c0d;
+  --color-shadow-card-hover: #24332c17;
+  --color-shadow-floating: #17261e2e;
+  --color-shadow-dialog: #00000040;
+  --color-shadow-viewer: #00000059;
+  --color-overlay-dialog: #0f1a1494;
+  --color-overlay-viewer: #0f1a14eb;
+}

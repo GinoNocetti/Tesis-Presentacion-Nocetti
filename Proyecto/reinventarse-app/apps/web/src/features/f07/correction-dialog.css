@@ -1,0 +1,173 @@
+.correction-dialog.correction-dialog--update {
+  width: min(calc(100% - 2rem), 37rem);
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  overflow: hidden;
+}
+
+.correction-dialog--update[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.movement-consultation .correction-dialog--update::backdrop {
+  background: color-mix(in srgb, var(--color-overlay-dialog) 76%, transparent);
+}
+
+.correction-dialog--update .correction-header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.7rem clamp(0.85rem, 3vw, 1.35rem);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.correction-dialog--update .correction-header h2 {
+  margin: 0;
+  font-size: clamp(1.1rem, 1rem + 0.6vw, 1.5rem);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.correction-header .icon-action {
+  flex-shrink: 0;
+}
+
+.correction-scroll {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1rem clamp(0.85rem, 3vw, 1.35rem);
+  display: grid;
+  gap: 0.8rem;
+}
+
+.correction-dialog--update :is(.correction-fields, .correction-review) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.85rem;
+}
+
+.correction-dialog--update .form-field {
+  min-width: 0;
+  max-width: none;
+}
+
+.correction-dialog--update :is(input:not([type="checkbox"]), select, textarea) {
+  min-width: 0;
+  width: 100%;
+}
+
+.correction-dialog .correction-fields > .economic-figures.correction-price-comparison {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.correction-dialog .correction-withdrawal-account .economic-actions > .button {
+  width: 100%;
+}
+
+.correction-dialog--update textarea {
+  min-height: 5rem;
+  border-radius: 0.55rem;
+  resize: vertical;
+}
+
+.correction-dialog--update .correction-inspection {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.correction-inspection input {
+  margin-block-start: 0.2rem;
+  flex-shrink: 0;
+}
+
+.correction-withdrawal-account {
+  display: grid;
+  gap: 0.5rem;
+  padding-block-end: 0.8rem;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.correction-selected-supplier {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: 0.5rem;
+  background: var(--color-selection-surface);
+  color: var(--color-brand-text);
+  font-weight: 700;
+}
+
+.correction-selected-supplier svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  flex-shrink: 0;
+}
+
+.correction-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  padding-block-start: 0.85rem;
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.correction-actions > .button {
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.correction-review {
+  padding-block-start: 0.85rem;
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.correction-review > .button {
+  display: block;
+  margin-inline-start: auto;
+}
+
+.correction-dialog .correction-review > .button {
+  width: 100%;
+}
+
+.correction-dialog .economic-panel > .economic-actions {
+  justify-content: flex-end;
+}
+
+.correction-dialog--paired-actions .economic-panel >
+  :is(.correction-actions, .correction-discard-actions, .correction-confirm-actions) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+}
+
+.correction-dialog--paired-actions .economic-panel >
+  :is(.correction-actions, .correction-discard-actions, .correction-confirm-actions) > .button {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.correction-dialog--paired-actions .correction-actions > .button:nth-child(3) {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 38rem) {
+  .correction-dialog.correction-dialog--update {
+    width: min(calc(100% - 2.5rem), 30rem);
+  }
+}

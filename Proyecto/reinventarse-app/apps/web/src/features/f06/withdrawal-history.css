@@ -1,0 +1,86 @@
+.withdrawal-history-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.65rem;
+}
+
+.withdrawal-history-toolbar > .form-field {
+  flex: 1 1 16rem;
+}
+
+@media (max-width: 700px) {
+  .withdrawal-history-toolbar > .view-format-selector {
+    flex: 1 0 100%;
+  }
+
+  .withdrawal-history-toolbar .view-format-selector > .icon-action-wrap {
+    flex: 1;
+  }
+
+  .withdrawal-history-toolbar .view-format-selector .icon-action {
+    width: 100%;
+  }
+}
+
+.withdrawal-history-status {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.withdrawal-history-status .administrative-icon {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  color: var(--color-brand-text);
+}
+
+.withdrawal-history-grid thead [data-column="status"] {
+  width: 30%;
+}
+
+.withdrawal-history-grid .movement-reference {
+  min-height: 1.6rem;
+  padding: 0;
+}
+
+@container (width < 43rem) {
+  .withdrawal-history-grid tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 57%) minmax(0, 1fr);
+    grid-template-areas: "status amount" "method method" "reference date";
+    padding: 0.75rem 0.7rem;
+  }
+
+  .withdrawal-history-grid tbody [data-column="status"] {
+    grid-area: status;
+  }
+  .withdrawal-history-grid tbody [data-column="amount"] {
+    grid-area: amount;
+  }
+  .withdrawal-history-grid tbody [data-column="method"] {
+    grid-area: method;
+    margin-top: 0.25rem;
+    color: var(--color-text-muted);
+  }
+
+  .withdrawal-history-grid
+    tbody
+    :is([data-column="reference"], [data-column="date"]) {
+    margin-top: 0.55rem;
+    padding-top: 0.45rem;
+    border-top: 1px solid var(--color-border-subtle);
+  }
+
+  .withdrawal-history-grid tbody [data-column="reference"] {
+    grid-area: reference;
+    padding-inline-end: 0.5rem;
+  }
+
+  .withdrawal-history-grid tbody [data-column="date"] {
+    grid-area: date;
+    padding-inline-start: 0.55rem;
+    border-inline-start: 1px solid var(--color-border-subtle);
+  }
+}

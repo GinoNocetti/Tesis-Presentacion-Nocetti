@@ -1,0 +1,107 @@
+.receipt-document {
+  color: var(--color-text);
+  font:
+    10.5pt/1.45 system-ui,
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.receipt-document header {
+  padding-bottom: 9pt;
+  border-bottom: 2pt solid var(--color-brand);
+}
+
+.receipt-document .receipt-brand {
+  color: var(--color-brand-text);
+  font-size: 15pt;
+}
+
+.receipt-document h1 {
+  margin: 5pt 0 2pt;
+  font-size: 19pt;
+}
+
+.receipt-document h2 {
+  margin: 0 0 7pt;
+  font-size: 12pt;
+  break-after: avoid;
+}
+
+.receipt-document header p,
+.receipt-document dd {
+  margin: 0;
+}
+
+.receipt-document header p,
+.receipt-document dt {
+  color: var(--color-text-muted);
+}
+
+.receipt-document dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7pt 16pt;
+  margin: 11pt 0;
+}
+
+.receipt-document dl > div,
+.receipt-document tr {
+  break-inside: avoid;
+}
+
+.receipt-document dd {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.receipt-document .receipt-amounts,
+.receipt-document .receipt-note {
+  border-block: 1pt solid var(--color-border-subtle);
+  padding-block: 8pt;
+}
+
+.receipt-document .receipt-note {
+  font-weight: 650;
+}
+
+.receipt-document table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  text-align: start;
+}
+
+.receipt-document :is(th, td) {
+  padding: 5pt 5pt 5pt 0;
+  border-bottom: 1pt solid var(--color-border-subtle);
+  vertical-align: top;
+}
+
+.receipt-document :is(th, td):last-child {
+  text-align: end;
+  padding-inline-end: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.receipt-document--print {
+  display: none;
+}
+
+@media print {
+  html:has(> body > .receipt-document--print),
+  body:has(> .receipt-document--print) {
+    min-height: 0;
+    height: auto;
+    margin: 0;
+    overflow: visible !important;
+    background: white;
+  }
+
+  body:has(> .receipt-document--print) > :not(.receipt-document--print) {
+    display: none !important;
+  }
+
+  .receipt-document--print {
+    display: block;
+  }
+}

@@ -1,0 +1,53 @@
+.view-format-selector {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.view-format-selector .icon-action {
+  inline-size: 44px;
+  min-block-size: 44px;
+  border-radius: 0.65rem;
+  color: var(--color-brand-text);
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.view-format-selector .icon-action[aria-pressed="true"] {
+  background: var(--color-selection-surface);
+  border-color: var(--color-selection-accent);
+}
+
+.view-format-selector .icon-action-wrap .icon-action__tooltip {
+  inset-inline: auto 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-0.2rem);
+}
+
+.view-format-selector
+  .icon-action-wrap:not([data-tooltip-dismissed]):has(
+    .icon-action:focus-visible
+  )
+  .icon-action__tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+@media (hover: hover) {
+  .view-format-selector
+    .icon-action-wrap:not([data-tooltip-dismissed]):has(.icon-action:hover)
+    .icon-action__tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .view-format-selector .icon-action {
+    transition: none;
+  }
+}

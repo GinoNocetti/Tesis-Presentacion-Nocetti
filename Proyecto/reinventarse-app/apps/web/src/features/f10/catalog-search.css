@@ -1,0 +1,71 @@
+.catalog-search-field {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+  min-height: 48px;
+  padding-inline: 0.85rem 0.25rem;
+  color: var(--color-brand-text);
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border-control);
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 5px var(--color-shadow-card);
+}
+
+.catalog-search-field:hover {
+  border-color: var(--color-selection-accent);
+}
+
+.catalog-search-field:focus-within {
+  border-color: var(--color-focus);
+  outline: 1px solid var(--color-focus);
+}
+
+.catalog-search-field input[type="search"] {
+  appearance: none;
+  min-width: 0;
+  min-height: 44px;
+  width: 100%;
+  padding: 0.55rem 0.35rem 0.55rem 0;
+  border: 0;
+  color: var(--color-text);
+  background: transparent;
+  font: inherit;
+  outline: none;
+  box-shadow: none;
+}
+
+.catalog-search-field input[type="search"]:is(:autofill, :-webkit-autofill) {
+  box-shadow: inset 0 0 0 4rem var(--color-surface-raised);
+  -webkit-text-fill-color: var(--color-text);
+}
+
+.catalog-search-field input::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
+.catalog-search-field input::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+.catalog-search-field button.shop-close-button {
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 0.6rem;
+  background: transparent;
+  color: var(--color-error-text);
+}
+
+.catalog-search-field button.shop-close-button:is(:hover, :active) {
+  background: var(--color-error-surface);
+}
+
+.catalog-search-field button.shop-close-button:focus-visible {
+  outline-offset: -3px;
+}

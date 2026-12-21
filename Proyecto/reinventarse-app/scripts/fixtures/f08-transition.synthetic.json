@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "environment": "synthetic",
+  "sourceKey": "f08-ensayo-sintetico",
+  "cutoff": "2026-11-25T21:00:00.000Z",
+  "openingFund": { "cash": "9000.00", "transfer": "3000.00" },
+  "pendingOperations": [
+    { "reference": "P-01", "kind": "sale" },
+    { "reference": "P-02", "kind": "withdrawal" }
+  ],
+  "lots": [
+    {
+      "suppliers": [
+        {
+          "reference": "A",
+          "name": "Titular sintética",
+          "donation": "unknown",
+          "opening": "8000.00"
+        }
+      ],
+      "garments": [
+        {
+          "reference": "I-100",
+          "code": "100",
+          "supplierReference": "A",
+          "tariffLabel": "Ensayo",
+          "productName": "Prenda sintética"
+        }
+      ]
+    },
+    {
+      "suppliers": [
+        {
+          "reference": "B",
+          "name": "Titular sintética",
+          "donation": "no",
+          "opening": null
+        },
+        {
+          "reference": "C",
+          "name": "Titular con cero confirmado",
+          "donation": "yes",
+          "opening": "0.00"
+        }
+      ],
+      "garments": [
+        {
+          "reference": "I-102",
+          "code": "102",
+          "supplierReference": "B",
+          "tariffLabel": "Ensayo",
+          "receivedOn": "2024-11-19"
+        }
+      ]
+    }
+  ]
+}

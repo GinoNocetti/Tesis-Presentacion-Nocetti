@@ -1,0 +1,43 @@
+@media (prefers-reduced-motion: no-preference) {
+  .expandable-panel {
+    display: grid;
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transition:
+      grid-template-rows 280ms ease,
+      opacity 280ms ease;
+  }
+
+  .expandable-panel > div {
+    min-block-size: 0;
+    overflow: visible;
+    transition: overflow 280ms step-end allow-discrete;
+  }
+
+  .expandable-panel[data-expanded="false"] {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+
+  .expandable-panel[data-expanded="false"] > div {
+    overflow: clip;
+    transition-timing-function: step-start;
+  }
+
+  @starting-style {
+    .expandable-panel[data-expanded="true"] {
+      grid-template-rows: 0fr;
+      opacity: 0;
+    }
+
+    .expandable-panel[data-expanded="true"] > div {
+      overflow: clip;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .expandable-panel[data-expanded="false"] {
+    display: none;
+  }
+}

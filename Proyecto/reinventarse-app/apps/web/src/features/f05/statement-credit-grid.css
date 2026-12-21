@@ -1,0 +1,263 @@
+.statement-credit-grid thead [data-column="supplier"] {
+  inline-size: 8.2%;
+}
+.statement-credit-grid thead [data-column="origin"] {
+  inline-size: 10.35%;
+}
+.statement-credit-grid thead [data-column="references"] {
+  inline-size: 11%;
+}
+.statement-credit-grid thead [data-column="date"] {
+  inline-size: 7.5%;
+}
+.statement-credit-grid thead [data-column="status"] {
+  inline-size: 8.4%;
+}
+.statement-credit-grid
+  thead
+  :is([data-column="original"], [data-column="used"]) {
+  inline-size: 8.5%;
+}
+.statement-credit-grid thead [data-column="purchased"] {
+  inline-size: 7.5%;
+}
+.statement-credit-grid thead [data-column="benefit"] {
+  inline-size: 9.25%;
+}
+
+.statement-credit-grid [data-column="benefit"] .credit-amount {
+  overflow-wrap: normal;
+}
+.statement-credit-grid thead [data-column="withdrawn"] {
+  inline-size: 6.75%;
+}
+.statement-credit-grid thead [data-column="remaining"] {
+  inline-size: 8%;
+}
+.statement-credit-grid thead [data-column="detail"] {
+  inline-size: 6.05%;
+}
+
+.statement-credit-grid .data-grid__table {
+  font-size: 0.875rem;
+}
+
+.statement-credit-grid .data-grid__table :is(th, td) {
+  padding: 0.55rem 0.42rem;
+}
+
+.statement-credit-grid [data-column="detail"] {
+  text-align: center;
+}
+
+.statement-credit-grid
+  tbody
+  :is([data-column="original"], [data-column="remaining"]) {
+  background: var(--color-success-surface);
+}
+
+.statement-grid__header-balance {
+  display: none;
+}
+
+@container (width >= 64rem) {
+  .statement-credit-grid
+    :is([data-column="original"], [data-column="used"])
+    .credit-amount {
+    font-size: 0.96rem;
+  }
+}
+
+.statement-credit-grid .statement-credit-states .state-pill {
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  padding-inline: 0.4rem;
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+
+.statement-credit-grid .movement-reference-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.15rem;
+}
+
+.statement-credit-grid .movement-reference {
+  min-block-size: 1.65rem;
+  padding-block: 0;
+  color: var(--color-link);
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
+.statement-credit-grid .icon-action {
+  inline-size: 2.35rem;
+  min-inline-size: 0;
+  min-block-size: 2.35rem;
+}
+
+.statement-credit-grid .icon-action-wrap .icon-action__tooltip {
+  inset: auto 0 calc(100% + 0.45rem) auto;
+  transform: translateY(0.2rem);
+}
+
+.statement-credit-grid
+  .icon-action-wrap:is(:hover, :focus-within, .icon-action-wrap--hint-open)
+  .icon-action__tooltip {
+  transform: translateY(0);
+}
+
+.statement-grid__origin p {
+  margin: 0.15rem 0 0;
+  color: var(--color-text-muted);
+}
+
+@container (width < 64rem) {
+  .statement-credit-grid tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto auto repeat(3, 1fr) auto auto;
+    grid-template-areas:
+      "supplier supplier"
+      "status status"
+      "origin origin"
+      "original remaining"
+      "used purchased"
+      "withdrawn benefit"
+      "references date"
+      "references detail";
+    align-items: start;
+    padding: 0.7rem;
+  }
+
+  .statement-credit-grid .data-grid__table tbody :is(th, td) {
+    padding: 0;
+  }
+  .statement-credit-grid tbody [data-column="supplier"] {
+    grid-area: supplier;
+  }
+  .statement-grid__supplier {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .statement-grid__supplier > :first-child {
+    padding-inline-end: 0.4rem;
+  }
+  .statement-grid__header-balance {
+    display: block;
+    text-align: end;
+  }
+  .statement-credit-grid tbody [data-column="remaining"] {
+    grid-area: remaining;
+  }
+  .statement-credit-grid tbody [data-column="origin"] {
+    grid-area: origin;
+    margin-block: 0.35rem;
+  }
+  .statement-credit-grid tbody [data-column="status"] {
+    grid-area: status;
+    margin-block-start: 0.3rem;
+  }
+  .statement-credit-grid tbody [data-column="original"] {
+    grid-area: original;
+  }
+  .statement-credit-grid tbody [data-column="used"] {
+    grid-area: used;
+  }
+  .statement-credit-grid tbody [data-column="purchased"] {
+    grid-area: purchased;
+  }
+  .statement-credit-grid tbody [data-column="withdrawn"] {
+    grid-area: withdrawn;
+  }
+  .statement-credit-grid tbody [data-column="benefit"] {
+    grid-area: benefit;
+  }
+  .statement-credit-grid tbody [data-column="references"] {
+    grid-area: references;
+  }
+  .statement-credit-grid tbody [data-column="date"] {
+    grid-area: date;
+  }
+  .statement-credit-grid tbody [data-column="detail"] {
+    grid-area: detail;
+    text-align: center;
+  }
+
+  .statement-credit-grid .data-grid__table tbody [data-align="end"] {
+    align-self: stretch;
+    margin-block-end: 0.35rem;
+    padding: 0.35rem 0.5rem;
+    border: 1px solid var(--color-border-subtle);
+    border-radius: 0.5rem;
+    text-align: start;
+  }
+
+  .statement-credit-grid
+    tbody
+    :is(
+      [data-column="used"],
+      [data-column="purchased"],
+      [data-column="withdrawn"],
+      [data-column="benefit"]
+    ) {
+    background: var(--color-surface-raised);
+  }
+
+  .statement-credit-grid
+    tbody
+    :is(
+      [data-column="original"],
+      [data-column="used"],
+      [data-column="withdrawn"]
+    ) {
+    margin-inline-end: 0.2rem;
+  }
+
+  .statement-credit-grid
+    tbody
+    :is(
+      [data-column="remaining"],
+      [data-column="purchased"],
+      [data-column="benefit"]
+    ) {
+    margin-inline-start: 0.2rem;
+  }
+
+  .statement-credit-grid tbody [data-align="end"] .data-grid__cell-label {
+    font-size: 0.8rem;
+  }
+
+  .statement-credit-grid
+    .data-grid__table
+    tbody
+    :is([data-column="references"], [data-column="date"]) {
+    padding-block-start: 0.35rem;
+    border-block-start: 1px solid var(--color-border-subtle);
+  }
+
+  .statement-credit-grid .data-grid__table tbody [data-column="references"] {
+    padding-inline-end: 0.5rem;
+  }
+
+  .statement-credit-grid
+    .data-grid__table
+    tbody
+    :is([data-column="date"], [data-column="detail"]) {
+    align-self: stretch;
+    padding-inline-start: 0.5rem;
+    border-inline-start: 1px solid var(--color-border-subtle);
+  }
+
+  .statement-credit-grid tbody [data-column="detail"] .icon-action {
+    margin-block-start: 0.3rem;
+    inline-size: 3rem;
+    min-block-size: 3rem;
+  }
+
+  .statement-credit-grid [data-column="detail"] .icon-action-wrap .icon-action__tooltip {
+    inset-inline: auto 0;
+    max-width: min(12rem, 60vw);
+    transform: none;
+  }
+}

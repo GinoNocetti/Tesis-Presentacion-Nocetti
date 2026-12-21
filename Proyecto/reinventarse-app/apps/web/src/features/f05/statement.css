@@ -1,0 +1,310 @@
+.statement-view > .summary-cards .summary-card:first-child .summary-card__note {
+  text-align: center;
+}
+
+.statement-view [data-statement-format="grid"].list-workspace__grid,
+.statement-view [data-statement-format="grid"].list-workspace__grid:has(> .list-workspace__panel[data-open="true"]) {
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 0;
+}
+
+.statement-view [data-statement-format="grid"] > .list-workspace__panel {
+  grid-column: 1;
+}
+
+.statement-view [data-statement-format="grid"] > .list-workspace__panel[data-open="true"] > div {
+  padding-block-end: 0.75rem;
+}
+
+.statement-view [data-statement-format="grid"] > .list-workspace__panel > div > .list-panel {
+  justify-self: stretch;
+  inline-size: auto;
+}
+
+.statement-view [data-statement-format="grid"] > .list-workspace__results {
+  grid-row: 3;
+}
+
+@container (min-width: 45rem) {
+  .statement-view #statement-filters > .statement-filter-fields {
+    grid-template-columns: minmax(0, 1.25fr) repeat(3, minmax(0, 1fr));
+    align-items: end;
+    gap: 0.75rem;
+  }
+
+  .statement-filter-fields > :is(.statement-filter-pair, .list-filter-range) {
+    grid-column: span 2;
+  }
+
+  .statement-filter-fields > .list-filter-clear {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 700px) {
+  .statement-view .list-toolbar__actions {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    width: 100%;
+  }
+
+  .statement-view .list-toolbar__actions > .list-panel-toggle {
+    width: 100%;
+    justify-content: center;
+    padding-inline: 0.45rem;
+    text-align: center;
+  }
+}
+
+.statement-results,
+.statement-credits {
+  display: grid;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.statement-results > h2 {
+  margin: 0;
+}
+
+.statement-credits {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 23.5rem), 1fr));
+  align-items: start;
+}
+
+.statement-credits,
+.statement-applications ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.statement-filters,
+.statement-credit {
+  container: statement-credit / inline-size;
+  min-width: 0;
+  padding: clamp(0.85rem, 2cqi, 1.25rem);
+  border-radius: 1rem;
+}
+
+.statement-filters {
+  align-self: start;
+}
+
+.statement-filters > summary {
+  font-size: 1.18rem;
+}
+
+.statement-filters > form.economic-panel {
+  gap: 0.6rem;
+  margin-block-start: 0.75rem;
+}
+
+.statement-filters .form-field > span,
+.statement-filter-pair legend {
+  font-weight: 700;
+}
+
+.statement-filters :is(input, select) {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.25rem;
+  padding-block: 0.35rem;
+}
+
+.statement-filters input[type="date"] {
+  padding-inline: 0.4rem;
+  font-size: 0.88rem;
+}
+
+.statement-filter-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  min-width: 0;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.statement-filter-pair legend {
+  margin-bottom: 0.35rem;
+  padding: 0;
+}
+
+fieldset.statement-filter-pair {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+}
+
+.statement-filter-pair input[name="amount"] {
+  padding-inline: 0.65rem;
+  border: 1px solid var(--color-border-control);
+  border-radius: 0.55rem;
+  background: var(--color-surface-raised);
+}
+
+#statement-filters .statement-filter-pair .form-field:has(> .form-field__clear) > input {
+  grid-area: 1 / 1;
+  padding-inline-end: 3rem;
+}
+
+#statement-filters .statement-filter-pair .form-field > .form-field__clear {
+  grid-area: 1 / 1;
+}
+
+#statement-filters .list-filter-clear {
+  width: 100%;
+  justify-self: stretch;
+}
+
+.statement-credit {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.statement-credit-header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem 0.8rem;
+  align-items: start;
+}
+
+.statement-credit-icon {
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background: var(--color-success-surface);
+  color: var(--color-success-text);
+}
+
+.statement-credit-icon svg {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.statement-credit-origin {
+  display: grid;
+  gap: 0.18rem;
+  overflow-wrap: anywhere;
+}
+
+.statement-credit :is(h3, h4, p) {
+  margin: 0;
+}
+
+.statement-credit h3 {
+  font-size: 1rem;
+}
+
+.statement-credit p,
+.statement-credit small {
+  color: var(--color-text-muted);
+}
+
+.statement-credit-states {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.statement-credit-states .state-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  text-wrap: wrap;
+}
+
+.statement-credit-states svg {
+  width: 1em;
+  height: 1em;
+}
+
+.statement-credit-states :is([data-state="active"], [data-state="corrected"]) {
+  color: var(--color-success-text);
+  background: var(--color-success-surface);
+}
+
+.statement-credit-states
+  :is([data-state="incomplete"], [data-state="reversed"]) {
+  color: var(--color-error-text);
+  background: var(--color-error-surface);
+}
+
+.statement-credit-footer {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.statement-credit-footer > div {
+  min-width: 0;
+}
+
+.statement-credit-footer :is(h4, p) {
+  font-size: 0.9rem;
+}
+
+.statement-credit-footer h4 {
+  margin-block-end: 0.25rem;
+}
+
+.statement-applications li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 0.6rem;
+  padding-block: 0.24rem;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.statement-applications small {
+  display: block;
+}
+
+.statement-debit {
+  color: var(--color-error-text);
+}
+
+.statement-credit-footer > .statement-credit-detail {
+  border-color: var(--color-action-primary);
+  align-self: center;
+}
+
+@container statement (width < 43rem) {
+  .statement-credit-footer > button.statement-credit-detail {
+    width: 100%;
+  }
+}
+
+@container statement-credit (min-width: 43rem) {
+  .statement-credit-footer {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) auto;
+    gap: 0.85rem;
+  }
+
+  .statement-corrections {
+    padding-inline-start: 0.8rem;
+    border-inline-start: 1px solid var(--color-border-subtle);
+  }
+}
+
+@container statement-credit (min-width: 37rem) {
+  .statement-credit-header {
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, auto);
+  }
+
+  .statement-credit-states {
+    grid-column: auto;
+    justify-content: end;
+  }
+}
+
+@container statement (max-width: 22rem) {
+  .statement-filters .statement-filter-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

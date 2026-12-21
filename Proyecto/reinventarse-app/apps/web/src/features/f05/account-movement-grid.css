@@ -1,0 +1,166 @@
+.movement-grid thead [data-column="supplier"] {
+  inline-size: 14%;
+}
+
+.movement-grid thead [data-column="kind"] {
+  inline-size: 13%;
+}
+
+.movement-grid thead [data-column="detail"] {
+  inline-size: 23%;
+}
+
+.movement-grid thead [data-column="references"] {
+  inline-size: 20%;
+}
+
+.movement-grid thead [data-column="date"] {
+  inline-size: 12%;
+}
+
+.movement-grid thead [data-column="amount"] {
+  inline-size: 18%;
+}
+
+.movement-grid__detail {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.movement-grid__kind .administrative-icon {
+  display: none;
+}
+
+.movement-grid .movement-reference-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.movement-grid .movement-reference {
+  min-height: 1.7rem;
+  padding-block: 0;
+}
+
+.movement-grid .state-pill {
+  width: fit-content;
+  max-width: 100%;
+  white-space: normal;
+}
+
+@container (width < 43rem) {
+  .movement-grid tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 57%) minmax(0, 1fr);
+    grid-template-areas:
+      "supplier amount"
+      "kind kind"
+      "detail detail"
+      "references date";
+    align-items: start;
+    padding: 0.75rem 0.7rem;
+  }
+
+  .movement-grid tbody [data-column="supplier"] {
+    grid-area: supplier;
+    padding-inline-end: 0.5rem;
+  }
+
+  .movement-grid tbody [data-column="amount"] {
+    grid-area: amount;
+    color: var(--color-text);
+  }
+
+  .movement-grid tbody [data-column="kind"] {
+    grid-area: kind;
+    margin-block-start: 0.35rem;
+  }
+
+  .movement-grid__kind {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 600;
+  }
+
+  .movement-grid__kind .administrative-icon {
+    display: block;
+    flex: none;
+    inline-size: 1rem;
+    block-size: 1rem;
+    color: var(--color-brand-text);
+  }
+
+  .movement-grid tbody [data-column="detail"] {
+    grid-area: detail;
+    margin-block-start: 0.2rem;
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+  }
+
+  .movement-grid
+    tbody
+    [data-column="detail"]:has(.movement-grid__empty-detail) {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .movement-grid tbody :is([data-column="references"], [data-column="date"]) {
+    align-self: stretch;
+    margin-block-start: 0.55rem;
+    padding-block-start: 0.45rem;
+    border-block-start: 1px solid var(--color-border-subtle);
+    font-size: 0.85rem;
+  }
+
+  .movement-grid tbody [data-column="references"] {
+    grid-area: references;
+    padding-inline-end: 0.5rem;
+  }
+
+  .movement-grid tbody [data-column="date"] {
+    grid-area: date;
+    padding-inline-start: 0.55rem;
+    border-inline-start: 1px solid var(--color-border-subtle);
+  }
+}
+
+.movements-results .movement-card {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.movements-results .movement-card > strong {
+  overflow-wrap: anywhere;
+}
+
+/* The side panel would otherwise switch the table layout mid-transition. */
+@container list-workspace (53rem < width < 65rem) {
+  [data-movement-format="grid"].list-workspace__grid,
+  [data-movement-format="grid"].list-workspace__grid:has(
+      > .list-workspace__panel[data-open="true"]
+    ) {
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 0;
+  }
+
+  [data-movement-format="grid"] > .list-workspace__panel {
+    grid-column: 1;
+  }
+
+  [data-movement-format="grid"]
+    > .list-workspace__panel[data-open="true"]
+    > div {
+    padding-block-end: 0.75rem;
+  }
+
+  [data-movement-format="grid"] > .list-workspace__panel > div > .list-panel {
+    justify-self: stretch;
+    inline-size: auto;
+  }
+
+  [data-movement-format="grid"] > .list-workspace__results {
+    grid-row: 3;
+  }
+}

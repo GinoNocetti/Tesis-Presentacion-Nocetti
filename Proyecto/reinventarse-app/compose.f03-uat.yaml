@@ -1,0 +1,18 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: reinventarse_f03_uat
+      POSTGRES_USER: reinventarse
+      POSTGRES_PASSWORD: f03-uat-local-only
+    ports:
+      - "127.0.0.1:54330:5432"
+    volumes:
+      - ./infra/postgres/f03-uat-create-test.sql:/docker-entrypoint-initdb.d/01-create-test-database.sql:ro
+    tmpfs:
+      - /var/lib/postgresql/data:size=768m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U reinventarse -d reinventarse_f03_uat"]
+      interval: 3s
+      timeout: 3s
+      retries: 15

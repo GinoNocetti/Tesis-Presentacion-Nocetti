@@ -1,0 +1,316 @@
+.f05-page .cash-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cash-summary {
+  container: cash-summary / inline-size;
+}
+
+.cash-summary,
+.cash-summary-groups,
+.cash-opening,
+.cash-controls,
+.cash-movement-results {
+  display: grid;
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+.cash-opening {
+  margin-block-start: clamp(0.65rem, 2.8cqi, 1.75rem);
+}
+
+.cash-section-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.cash-section-header > .button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.cash-section-header--visibility {
+  justify-content: flex-end;
+}
+
+.cash-section-header .administrative-icon {
+  flex: 0 0 auto;
+}
+
+.cash-figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.5rem, 1.5cqi, 1rem);
+  margin: 0;
+}
+
+.cash-figures--money > :first-child {
+  grid-column: 1 / -1;
+}
+
+.cash-figure {
+  min-width: 0;
+  padding: clamp(0.65rem, 2cqi, 1rem);
+  border-radius: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.cash-figure dt {
+  line-height: 1.25;
+}
+
+.cash-figure dd {
+  margin: 0.25rem 0 0;
+  font-size: clamp(1rem, 0.86rem + 1.3cqi, 1.68rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+@container cash-summary (min-width: 55rem) {
+  .cash-figures--money {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .cash-figures--money > :first-child {
+    grid-column: auto;
+  }
+
+  .cash-figures--four {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.cash-movement-results {
+  display: grid;
+  min-width: 0;
+  gap: 0.75rem;
+}
+
+#cash-filters .list-filter-clear {
+  width: 100%;
+  justify-self: stretch;
+}
+
+.cash-movement-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cash-movement-card {
+  display: grid;
+  align-content: start;
+  min-width: 0;
+  gap: 0.25rem;
+  padding: 0.85rem 1rem;
+  background: var(--color-surface-raised);
+  overflow-wrap: anywhere;
+}
+
+.cash-movement-card h3 {
+  font-size: 1rem;
+  font-weight: 750;
+}
+
+.cash-toolbar-short-label {
+  display: none;
+}
+
+.cash-movement-toolbar .catalog-search-field {
+  min-inline-size: 0;
+}
+
+@container list-workspace (width >= 44rem) {
+  .cash-movement-toolbar,
+  .cash-movement-toolbar__actions {
+    flex-wrap: nowrap;
+  }
+
+  .cash-movement-toolbar .catalog-search-field {
+    flex: 1 1 0;
+  }
+}
+
+@container list-workspace (width < 44rem) {
+  .cash-movement-toolbar .catalog-search-field,
+  .cash-movement-toolbar__actions {
+    flex: 1 1 100%;
+  }
+
+  .cash-movement-toolbar__actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 0.35rem;
+    margin-inline-start: 0;
+    reading-flow: grid-rows;
+  }
+
+  .cash-movement-toolbar__actions:not(:has(.cash-register-trigger)) {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .cash-movement-toolbar__actions > .cash-register-trigger {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .cash-movement-toolbar__actions > .view-format-selector {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .cash-movement-toolbar__actions:not(:has(.cash-register-trigger))
+    > .view-format-selector {
+    grid-column: 1;
+  }
+
+  .cash-movement-toolbar__actions > .list-panel-toggle {
+    grid-column: -2;
+    grid-row: 1;
+  }
+
+  .cash-movement-toolbar__actions
+    > :is(.cash-register-trigger, .list-panel-toggle) {
+    display: inline-flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    min-inline-size: 0;
+    inline-size: 100%;
+    block-size: 48px;
+    padding: 0 0.35rem;
+    white-space: nowrap;
+  }
+
+  .cash-movement-toolbar__actions .view-format-selector .icon-action {
+    block-size: 48px;
+  }
+
+  .cash-movement-toolbar__actions .list-panel-toggle {
+    gap: 0.25rem;
+  }
+}
+
+@container list-workspace (width < 35rem) {
+  .cash-movement-toolbar__actions .cash-toolbar-short-label {
+    display: inline-block;
+  }
+
+  .cash-movement-toolbar__actions .cash-toolbar-full-label {
+    display: none;
+  }
+
+  .cash-movement-toolbar__actions
+    > :is(.cash-register-trigger, .list-panel-toggle) {
+    font-size: 0.875rem;
+  }
+}
+
+.cash-entries-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.cash-entries-badges:empty {
+  display: none;
+}
+
+[data-cash-tone="in"] {
+  color: var(--color-success-text);
+}
+
+[data-cash-tone="out"] {
+  color: var(--color-error-text);
+}
+
+.cash-register-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.8rem;
+}
+
+.cash-register-fields :is(select, input) {
+  width: 100%;
+  min-width: 0;
+}
+
+.cash-review-trigger {
+  justify-self: end;
+}
+
+@media (min-width: 44rem) {
+  .cash-register-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+}
+
+.movement-consultation.cash-consultation {
+  width: min(calc(100% - 1.25rem), 67rem);
+  max-height: calc(100dvh - 1.25rem);
+  margin: auto;
+}
+
+.cash-consultation > .consult-shell {
+  max-height: calc(100dvh - 1.25rem - 2px);
+}
+
+.cash-consultation .consult-content .cash-detail-figures {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.cash-kind-pill {
+  background: var(--color-decorative-surface);
+  color: var(--color-decorative-text);
+}
+
+.cash-related-operation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem 0.85rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 0.75rem;
+}
+
+.cash-related-operation > div {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.cash-related-operation > div > span {
+  color: var(--color-text-muted);
+}
+
+.cash-consultation .consult-content > .economic-calculator-disclosure {
+  padding-block-start: 0.55rem;
+  border-block-start: 1px solid var(--color-border-subtle);
+}
+
+@container consultation (min-width: 42rem) {
+  .cash-consultation .consult-content .cash-detail-figures {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 42rem) {
+  .cash-consultation .consult-footer > .consult-export {
+    flex: 0 1 auto;
+  }
+}
+.cash-movements > .summary-cards .summary-card__metrics[data-primary] dd {
+  justify-content: center;
+  text-align: center;
+}

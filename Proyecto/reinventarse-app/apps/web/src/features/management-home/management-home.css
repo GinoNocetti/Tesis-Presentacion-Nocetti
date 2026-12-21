@@ -1,0 +1,307 @@
+.management-home,
+.management-home__expanded-plot {
+  --reports-series-1: var(--color-brand);
+}
+
+.management-home {
+  --reports-series-2: var(--color-info-accent);
+  --reports-series-3: var(--color-success-text);
+  --reports-series-4: var(--color-warning-accent);
+  --reports-series-5: var(--color-text-muted);
+  --reports-series-area: var(--color-selection-surface);
+  display: grid;
+  min-inline-size: 0;
+  gap: 1rem;
+  container-type: inline-size;
+}
+
+.management-home__welcome,
+.management-home__section-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.management-home__welcome {
+  align-items: center;
+  padding-block: 0.25rem 0.15rem;
+}
+
+.management-home__welcome h1 {
+  max-inline-size: none;
+  margin: 0 0 0.28rem;
+  font-size: clamp(1.55rem, 1.15rem + 1.25cqi, 2.15rem);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.management-home__welcome time {
+  display: inline-block;
+  color: var(--color-text-muted);
+}
+
+.management-home__welcome time::first-letter {
+  text-transform: uppercase;
+}
+
+.management-home__welcome a,
+.management-home__section-header a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.management-home svg {
+  flex: none;
+}
+
+.management-home .summary-cards__grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.management-home .summary-card__note {
+  margin-block-start: 0.35rem;
+}
+
+.management-home .summary-card__metric {
+  overflow-wrap: anywhere;
+}
+
+.management-home__panel {
+  min-inline-size: 0;
+  margin: 0;
+  padding: clamp(0.8rem, 2cqi, 1.25rem);
+  border-radius: 0.75rem;
+  background: var(--color-surface-raised);
+}
+
+.management-home__section-header h2 {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 1.125rem;
+}
+
+.management-home__section-header a {
+  font-weight: 650;
+}
+
+.management-home__period-total {
+  display: block;
+  margin-block-start: 0.25rem;
+  color: var(--color-brand-text);
+  font-size: clamp(1.45rem, 1.2rem + 1cqi, 1.95rem);
+  overflow-wrap: anywhere;
+}
+
+.management-home__muted {
+  margin: 0.2rem 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.management-home__periods {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.35rem;
+  max-inline-size: 100%;
+}
+
+.management-home__periods button {
+  min-block-size: 2.5rem;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.875rem;
+}
+
+.management-home__chart-state {
+  display: grid;
+  place-items: center;
+  min-block-size: 12rem;
+  color: var(--color-text-muted);
+}
+
+.management-home__bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 1rem;
+}
+
+.management-home__list {
+  margin: 0.65rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.management-home__list li + li {
+  border-block-start: 1px solid var(--color-border-subtle);
+}
+
+.management-home__sale-row,
+.management-home__pending-row {
+  display: grid;
+  align-items: center;
+  inline-size: 100%;
+  min-block-size: 3.5rem;
+  gap: 0.65rem;
+  padding: 0.55rem 0.35rem;
+  border: 0;
+  border-radius: 0.45rem;
+  color: var(--color-text);
+  background: transparent;
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.management-home__sale-row {
+  grid-template-columns: auto minmax(0, 1fr) fit-content(40%);
+}
+
+.management-home__pending-row {
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+}
+
+:is(.management-home__sale-row, .management-home__pending-row):is(
+  :hover,
+  :focus-visible
+) {
+  color: var(--color-text);
+  background: var(--color-selection-surface);
+}
+
+.management-home :is(a, button):focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.management-home__sale-total {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.management-home__sale-row :is(time, small) {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+}
+
+.management-home__pending-row strong {
+  color: var(--color-brand-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.management-home__thumbnail,
+.management-home__pending-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 2.35rem;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background: var(--color-surface-neutral);
+  color: var(--color-text-muted);
+}
+
+.management-home__thumbnail img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.management-home__pending-icon[data-tone="warning"] {
+  color: var(--color-warning-accent);
+  background: var(--color-warning-surface);
+}
+
+.management-home__pending-icon[data-tone="info"] {
+  color: var(--color-info-accent);
+  background: var(--color-info-surface);
+}
+
+.management-home__pending-icon[data-tone="critical"] {
+  color: var(--color-error-text);
+  background: var(--color-error-surface);
+}
+
+.management-home__pending-icon[data-tone="violet"] {
+  color: var(--color-indicator-violet);
+  background: var(--color-indicator-violet-surface);
+}
+
+.management-home__error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+@container (width < 55rem) {
+  .management-home .summary-cards__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .management-home__bottom {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container (width >= 55rem) {
+  .management-home__pending {
+    display: grid;
+    grid-template-rows: auto 1fr;
+  }
+
+  .management-home__pending .management-home__list {
+    display: grid;
+    grid-auto-rows: 1fr;
+  }
+
+  .management-home__pending .management-home__list > li {
+    display: flex;
+  }
+}
+
+@container (width < 32rem) {
+  .management-home .summary-card {
+    padding: 0.8rem 0.75rem;
+  }
+
+  .management-home .summary-card__title {
+    gap: 0.45rem;
+    min-block-size: 2.5rem;
+    font-size: 1rem;
+  }
+
+  .management-home .summary-card__title .summary-card__icon {
+    inline-size: 1.95rem;
+    block-size: 1.95rem;
+  }
+
+  .management-home__periods {
+    inline-size: 100%;
+  }
+
+  .management-home__periods button {
+    padding-inline: 0.28rem;
+  }
+}
+
+@container (width < 22rem) {
+  .management-home .summary-cards__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .management-home__sale-row,
+  .management-home__pending-row {
+    transition: none;
+  }
+}

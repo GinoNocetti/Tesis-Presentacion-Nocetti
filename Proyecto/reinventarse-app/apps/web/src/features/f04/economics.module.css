@@ -1,0 +1,256 @@
+.page > header h1 {
+  max-width: none;
+  color: var(--color-brand-text);
+}
+
+.content,
+.form,
+.fields,
+.summary,
+.registeredFund,
+.current {
+  display: grid;
+  min-width: 0;
+}
+
+.content,
+.form {
+  gap: 1.25rem;
+}
+
+.fields,
+.summary {
+  gap: clamp(0.75rem, 1.6vw, 1.25rem);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+}
+
+.card,
+.figure {
+  padding: clamp(1rem, 1.5vw, 1.4rem);
+  border-radius: 0.85rem;
+  background: var(--color-surface-raised);
+  box-shadow: 0 2px 4px var(--color-shadow-card);
+}
+
+.content h2,
+.form p,
+.current p,
+.registeredFund p,
+.summary,
+.total {
+  margin: 0;
+}
+
+.content h2,
+.shareCard :global(.form-field__label-row) {
+  color: var(--color-brand-text);
+  font-size: clamp(1.12rem, 1rem + 0.45vw, 1.38rem);
+  line-height: 1.25;
+}
+
+.current {
+  gap: 0.6rem;
+}
+
+.currentHeading,
+.fundHeading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.85rem;
+}
+
+.version {
+  padding: 0.15rem 0.65rem;
+  border-radius: 999px;
+  background: var(--color-brand-soft);
+  color: var(--color-brand-text);
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.shareCard {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.content :global(.form-field) {
+  max-width: none;
+  min-width: 0;
+}
+
+.shareCard :global(.form-field) {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.65rem;
+}
+
+.shareCard :global(.form-field__label-row) {
+  margin-block-end: 0.15rem;
+  text-wrap: balance;
+}
+
+.shareCard input {
+  grid-area: 2 / 1;
+  padding-inline-end: 3.4rem;
+  font-size: 1.12rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.shareCard :global(.form-field)::after {
+  content: "%";
+  grid-area: 2 / 1;
+  align-self: stretch;
+  justify-self: end;
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  margin: 1px;
+  border-radius: 0 0.5rem 0.5rem 0;
+  background: var(--color-surface-neutral);
+  pointer-events: none;
+}
+
+.distribution {
+  display: grid;
+  gap: 0.4rem;
+  margin-block-start: auto;
+  padding-block-start: 0.85rem;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.legend {
+  position: var(--distribution-legend-position, static);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.15rem 0.6rem;
+  clip-path: var(--distribution-legend-clip, none);
+}
+
+.bar {
+  display: flex;
+  min-height: 2.2rem;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background: var(--color-brand-soft);
+  color: var(--color-brand-text);
+}
+
+.segment {
+  display: grid;
+  flex: 0 0 auto;
+  min-width: 0;
+  place-items: center;
+}
+
+.segment:first-child {
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+}
+
+.segment > span {
+  display: var(--distribution-label-display, none);
+  white-space: nowrap;
+}
+
+/* Keep both names visible when the full labels cannot fit inside the segments. */
+@container (min-width: 17rem) {
+  .distribution[data-smallest-share="5"] {
+    --distribution-label-display: block;
+    --distribution-legend-position: absolute;
+    --distribution-legend-clip: inset(50%);
+  }
+}
+
+@container (min-width: 19.5rem) {
+  .distribution[data-smallest-share="4"] {
+    --distribution-label-display: block;
+    --distribution-legend-position: absolute;
+    --distribution-legend-clip: inset(50%);
+  }
+}
+
+@container (min-width: 27rem) {
+  .distribution[data-smallest-share="3"] {
+    --distribution-label-display: block;
+    --distribution-legend-position: absolute;
+    --distribution-legend-clip: inset(50%);
+  }
+}
+
+.pendingFund {
+  display: grid;
+  gap: 1rem;
+  width: min(100%, 48rem);
+  margin-inline: auto;
+}
+
+.pendingFund .fields,
+.summary {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+}
+
+.registeredFund {
+  gap: 0.9rem;
+}
+
+.fundHeading {
+  justify-content: space-between;
+}
+
+.fundActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.fundActions > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.fundHeading :global(.administrative-icon) {
+  flex: 0 0 auto;
+}
+
+.figure,
+.total {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.figure dd,
+.total dd {
+  margin: 0.2rem 0 0;
+  font-size: clamp(1.15rem, 0.95rem + 0.65vw, 1.65rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.total {
+  padding: 0.75rem 0.9rem;
+  border-radius: 0.55rem;
+  background: var(--color-brand-soft);
+  color: var(--color-brand-text);
+}
+
+.recordedAt {
+  color: var(--color-text-muted);
+  text-align: end;
+}
+
+.conditionsActions {
+  text-align: end;
+}
+
+@media (max-width: 40rem) {
+  .actions > button {
+    width: 100%;
+  }
+}

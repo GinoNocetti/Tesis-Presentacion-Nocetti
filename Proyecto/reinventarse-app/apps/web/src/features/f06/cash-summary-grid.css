@@ -1,0 +1,74 @@
+.cash-summary-format {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.cash-summary-grid thead [data-column="concept"] {
+  inline-size: 65%;
+}
+
+.cash-summary-grid .data-grid__table :is(th, td) {
+  padding: 0.5rem 0.7rem;
+}
+
+.cash-summary-grid tbody th[scope="row"] {
+  font-weight: 400;
+}
+
+.cash-summary-grid .data-grid__table .data-grid__group-heading th {
+  padding-block: 0.35rem;
+  color: var(--color-text-muted);
+  font-size: 0.84rem;
+}
+
+.cash-summary-grid tbody tr:has(.cash-summary-grid__emphasis) {
+  background: var(--color-success-surface);
+}
+
+.cash-summary-grid tbody [data-column="amount"] {
+  color: var(--color-text);
+}
+
+.cash-opening:has(> .cash-summary-grid) .cash-section-header > .button {
+  margin-inline-start: auto;
+}
+
+@container cash-summary (width < 25rem) {
+  .cash-summary .cash-section-header--visibility {
+    gap: 0.45rem;
+  }
+
+  .cash-summary .cash-section-header--visibility > .button {
+    min-block-size: 44px;
+    padding-inline: 0.6rem;
+  }
+
+  .cash-summary-grid .data-grid__table :is(th, td) {
+    padding-inline: 0.5rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .cash-summary .cash-section-header--visibility {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .cash-summary .cash-section-header--visibility > .button {
+    width: 100%;
+    min-width: 0;
+    justify-content: center;
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cash-summary [data-view-results] > .cash-figures {
+    animation: data-grid-view-enter 160ms ease-out;
+  }
+}

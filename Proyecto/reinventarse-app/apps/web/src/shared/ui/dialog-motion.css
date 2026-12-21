@@ -1,0 +1,60 @@
+.dialog-motion[data-dialog-phase="open"] {
+  animation: dialog-enter 180ms ease-out both;
+}
+
+.dialog-motion[data-dialog-phase="closing"] {
+  animation: dialog-exit 180ms ease-in both;
+  pointer-events: none;
+}
+
+.dialog-motion-backdrop[data-dialog-phase="open"],
+.dialog-motion[data-dialog-phase="open"]::backdrop {
+  animation: dialog-backdrop-enter 180ms ease-out both;
+}
+
+.dialog-motion-backdrop[data-dialog-phase="closing"],
+.dialog-motion[data-dialog-phase="closing"]::backdrop {
+  animation: dialog-backdrop-exit 180ms ease-in both;
+}
+
+@keyframes dialog-enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.2rem) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes dialog-exit {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(0.2rem) scale(0.99);
+  }
+}
+
+@keyframes dialog-backdrop-enter {
+  from {
+    background-color: transparent;
+  }
+}
+
+@keyframes dialog-backdrop-exit {
+  to {
+    background-color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog-motion[data-dialog-phase],
+  .dialog-motion-backdrop[data-dialog-phase],
+  .dialog-motion[data-dialog-phase]::backdrop {
+    animation: none;
+  }
+}

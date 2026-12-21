@@ -1,0 +1,447 @@
+.account-overview {
+  container: account-overview / inline-size;
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.account-overview .account-card {
+  border-radius: 0.85rem;
+  padding: clamp(0.85rem, 2cqi, 1.15rem);
+  box-shadow: 0 0.125rem 0.375rem var(--color-shadow-card);
+}
+
+.account-overview h2 {
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+.account-callout,
+.account-withdrawal-identity {
+  min-width: 0;
+  padding: 0.65rem 0.75rem;
+  border-radius: 0.55rem;
+  background: var(--color-surface-neutral);
+  overflow-wrap: break-word;
+}
+
+.account-identity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem;
+}
+
+.account-identity p {
+  min-width: 0;
+}
+
+.account-field-grid > .form-field,
+.account-withdrawal-operation > .form-field,
+.account-withdrawal-history .form-field {
+  min-width: 0;
+  max-width: none;
+}
+
+.account-field-grid .filter-dropdown {
+  width: 100%;
+}
+
+.account-credits,
+.account-disclosure-body,
+.account-credit-content {
+  display: grid;
+  min-width: 0;
+  gap: 0.65rem;
+}
+
+.account-overview .economic-figures.account-balance-figures {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.account-overview .account-balance-figures > div,
+.account-credit-card,
+.account-withdrawal-card {
+  min-width: 0;
+  padding: 0.8rem;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 0.75rem;
+  background: var(--color-surface-raised);
+  box-shadow: 0 0.125rem 0.375rem var(--color-shadow-card);
+}
+
+.account-overview .account-balance-figures dt {
+  font-size: 0.9rem;
+  overflow-wrap: break-word;
+}
+
+.account-overview .account-balance-figures dd {
+  margin-top: 0.15rem;
+  font-size: 1.05rem;
+  line-height: 1.25;
+}
+
+.account-credits-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.45rem 0.8rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 0.75rem;
+  background: var(--color-surface);
+}
+
+.account-credit-actions {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.account-credits-toolbar .button {
+  min-height: 2.75rem;
+  gap: 0.35rem;
+  padding: 0.4rem 0.95rem;
+}
+
+.account-credit-count {
+  grid-column: 2;
+  grid-row: 1;
+  text-align: center;
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.account-credit-page-size {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+  width: auto;
+  min-width: 4rem;
+}
+
+@container account-overview (width < 46rem) {
+  .account-credit-actions {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+.account-credit-grid,
+.account-withdrawal-grid,
+.account-field-grid,
+.account-prepare-actions,
+.account-delivery-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.account-credit-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: start;
+  align-items: start;
+  gap: 0.65rem;
+  cursor: pointer;
+}
+
+.account-credit-card:hover {
+  border-color: var(--color-border-control);
+}
+
+.account-credit-card:has(input:checked) {
+  border-color: var(--color-selection-accent);
+  background: var(--color-selection-surface);
+}
+
+.account-credit-card:has(input:focus-visible) {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.account-credit-card input {
+  margin: 0.2rem 0 0;
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--color-selection-accent);
+}
+
+.account-credit-content {
+  gap: 0.2rem;
+  overflow-wrap: break-word;
+}
+
+.account-muted {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.account-overview
+  :is(
+    .account-credit-status,
+    .account-history-limit,
+    .account-holder-tag .state-pill
+  ) {
+  width: fit-content;
+  max-width: 100%;
+  white-space: normal;
+}
+
+.account-credit-status {
+  margin-top: 0.15rem;
+  color: var(--color-warning-accent);
+  background: var(--color-warning-surface);
+}
+
+.account-credit-status[data-eligible="true"] {
+  color: var(--color-success-text);
+  background: var(--color-success-surface);
+}
+
+.account-disclosure > summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.65rem;
+  cursor: pointer;
+  font-weight: 700;
+  list-style: none;
+}
+
+.account-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.account-disclosure > summary::before {
+  flex: 0 0 auto;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 180ms ease;
+  content: "";
+}
+
+.account-disclosure[open] > summary::before {
+  transform: translateY(-0.1rem) rotate(45deg);
+}
+
+.account-overview .account-disclosure > .account-disclosure-body {
+  margin-top: 0.8rem;
+}
+
+.account-overview .account-breakdown:not([open]) {
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.5rem 0.75rem;
+}
+
+.account-field-grid :is(input, select) {
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+}
+
+.account-overview .economic-figures.account-simulation-figures {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  border-radius: 0.65rem;
+  padding: 0.25rem 0.55rem;
+  background: var(--color-selection-surface);
+}
+
+.account-overview .economic-figures.account-simulation-figures > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(6rem, auto);
+  align-items: baseline;
+  gap: 0.55rem;
+  border: 0;
+  border-radius: 0;
+  padding: 0.4rem 0.25rem;
+}
+
+.account-overview .economic-figures.account-simulation-figures dd {
+  margin: 0;
+  text-align: end;
+}
+
+.account-withdrawal-heading {
+  display: grid;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.account-prepare-actions {
+  align-items: center;
+}
+
+.account-delivery-actions[data-review] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 700px) {
+  .account-overview .account-identity > .button {
+    width: 100%;
+  }
+
+  .account-breakdown > summary {
+    flex-wrap: nowrap;
+  }
+
+  .account-overview #balance-credits-heading {
+    text-align: center;
+  }
+
+  .account-overview .account-withdrawal-heading > .button {
+    width: 100%;
+  }
+
+  .account-credit-actions {
+    flex: 1 0 100%;
+  }
+
+  .account-credit-actions > .button {
+    flex: 1 1 auto;
+  }
+
+  .account-delivery-actions > .button {
+    padding-inline: 0.55rem;
+    overflow-wrap: anywhere;
+  }
+}
+
+.account-overview
+  :is(
+    .account-prepare-actions,
+    .account-delivery-actions,
+    .account-withdrawal-card
+  )
+  > .button {
+  width: 100%;
+}
+
+.account-withdrawal-identity {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--color-selection-surface);
+}
+
+.account-withdrawal-identity .administrative-icon {
+  width: 1.65rem;
+  height: 1.65rem;
+  color: var(--color-brand-text);
+}
+
+.account-withdrawal-identity[data-status="uncertain"],
+.account-callout[data-withdrawal-notice="uncertain"] {
+  background: var(--color-warning-surface);
+}
+
+.account-overview .account-uncertain {
+  border-color: var(--color-warning-accent);
+  color: var(--color-warning-accent);
+}
+
+.account-overview .account-uncertain:hover:not(:disabled) {
+  background: var(--color-warning-surface);
+  border-color: var(--color-warning-accent);
+}
+
+.account-overview .account-history-limit {
+  margin-inline-start: auto;
+  font-weight: 550;
+}
+
+.account-withdrawal-grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.account-withdrawal-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.account-withdrawal-card-heading {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 0.55rem;
+  overflow-wrap: break-word;
+}
+
+.account-withdrawal-icon {
+  display: grid;
+  place-items: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  border-radius: 50%;
+  background: var(--color-success-surface);
+  color: var(--color-success-text);
+}
+
+.account-withdrawal-icon[data-status="cancelled"] {
+  background: var(--color-error-surface);
+  color: var(--color-error-text);
+}
+
+.account-withdrawal-icon[data-status="uncertain"] {
+  background: var(--color-warning-surface);
+  color: var(--color-warning-accent);
+}
+
+.account-withdrawal-icon .administrative-icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.account-overview .account-holder-tag {
+  margin-top: 0.35rem;
+}
+
+.account-withdrawal-card > .button {
+  margin-top: auto;
+}
+
+@container account-overview (min-width: 35rem) {
+  .account-credit-grid,
+  .account-withdrawal-grid,
+  .account-field-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .account-withdrawal-heading,
+  .account-prepare-actions {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .account-prepare-actions > .button {
+    grid-column: 2;
+  }
+}
+
+@container account-overview (min-width: 47rem) {
+  .account-overview .economic-figures.account-balance-figures {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@container account-overview (min-width: 51rem) {
+  .account-credit-grid,
+  .account-withdrawal-grid,
+  .account-delivery-actions:not([data-review]) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

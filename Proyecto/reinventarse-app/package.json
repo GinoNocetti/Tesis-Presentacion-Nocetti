@@ -1,0 +1,85 @@
+{
+  "name": "reinventarse-app",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Base técnica y seguridad administrativa de Reinventarse. Funcionalidades comerciales deshabilitadas: F02.",
+  "engines": {
+    "node": ">=24.22.2 <25",
+    "npm": ">=11.19.1 <12"
+  },
+  "packageManager": "npm@11.19.1",
+  "workspaces": [
+    "apps/api",
+    "apps/web",
+    "packages/contracts"
+  ],
+  "scripts": {
+    "dev": "concurrently --kill-others-on-fail -n API,WEB \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "npm run dev --workspace=@reinventarse/api",
+    "dev:web": "npm run dev --workspace=@reinventarse/web",
+    "db:up": "docker compose up -d db",
+    "db:down": "docker compose stop db",
+    "f03:uat:db:up": "docker compose --project-name reinventarse-f03-uat --file compose.f03-uat.yaml up -d db",
+    "f03:uat:db:down": "docker compose --project-name reinventarse-f03-uat --file compose.f03-uat.yaml down --remove-orphans",
+    "f03:uat:migrate": "node --env-file=../f03/.env.uat.local scripts/f03-uat-preflight.mjs --database-only && node --env-file=../f03/.env.uat.local --import tsx apps/api/src/migrate.ts",
+    "f03:uat:bootstrap": "node --env-file=../f03/.env.uat.local scripts/f03-uat-preflight.mjs && node --env-file=../f03/.env.uat.local --import tsx scripts/auth-bootstrap.ts",
+    "f03:uat:integration": "node --env-file=../f03/.env.uat.local scripts/f03-uat-preflight.mjs --database-only && node --env-file=../f03/.env.uat.local node_modules/vitest/vitest.mjs run --config vitest.integration.config.ts",
+    "dev:f03-uat:api": "node --env-file=../f03/.env.uat.local scripts/f03-uat-preflight.mjs && node --env-file=../f03/.env.uat.local --import tsx apps/api/src/migrate.ts --check && node --env-file=../f03/.env.uat.local --import tsx --watch apps/api/src/server.ts",
+    "dev:f03-uat": "concurrently --kill-others-on-fail -n API,WEB \"npm:dev:f03-uat:api\" \"npm:dev:web\"",
+    "f03:uat:fixtures": "node scripts/generate-f03-uat-fixtures.mjs",
+    "db:migrate": "npm run migrate --workspace=@reinventarse/api",
+    "auth:bootstrap": "node --env-file-if-exists=.env --import tsx scripts/auth-bootstrap.ts",
+    "auth:recover-socia": "node --env-file-if-exists=.env --import tsx scripts/auth-recover-socia.ts",
+    "outbox:recover": "node --env-file-if-exists=.env --import tsx apps/api/src/ops/recover-outbox.ts",
+    "f03:media:recover": "node --env-file-if-exists=.env --import tsx apps/api/src/ops/recover-f03-media.ts",
+    "build:contracts": "npm run build --workspace=@reinventarse/contracts",
+    "build:api": "npm run build --workspace=@reinventarse/api",
+    "build:web": "npm run build --workspace=@reinventarse/web",
+    "build": "npm run build:contracts && npm run build:api && npm run build:web",
+    "start": "node apps/api/dist/server.js",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint . --max-warnings=0 && node scripts/check-import-boundaries.mjs",
+    "check:policy-mirrors": "node scripts/check-policy-mirrors.mjs",
+    "typecheck": "npm run build:contracts && npm run typecheck --workspace=@reinventarse/contracts && npm run typecheck --workspace=@reinventarse/api && npm run typecheck --workspace=@reinventarse/web",
+    "test:unit": "npm run build:contracts && vitest run",
+    "test:integration": "npm run build:contracts && node --env-file-if-exists=.env node_modules/vitest/vitest.mjs run --config vitest.integration.config.ts",
+    "security:scan": "node scripts/scan-built-artifacts.mjs",
+    "security:audit": "npm audit --audit-level=high",
+    "check": "npm run format:check && npm run check:policy-mirrors && npm run lint && npm run typecheck && npm run test:unit && npm run build && npm run security:scan"
+  },
+  "dependencies": {
+    "ajv": "8.20.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@testing-library/jest-dom": "7.0.1",
+    "@testing-library/react": "16.3.3",
+    "@types/node": "24.12.0",
+    "@types/pg": "8.23.1",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "5.1.1",
+    "concurrently": "9.2.5",
+    "eslint": "10.14.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "16.5.0",
+    "jsdom": "29.1.0",
+    "prettier": "3.9.10",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tsx": "4.20.6",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.72.2",
+    "vite": "7.3.8",
+    "vitest": "5.1.0"
+  },
+  "overrides": {
+    "minimatch": "11.0.10"
+  },
+  "allowScripts": {
+    "esbuild": false,
+    "@firebase/util": false,
+    "protobufjs": false
+  }
+}

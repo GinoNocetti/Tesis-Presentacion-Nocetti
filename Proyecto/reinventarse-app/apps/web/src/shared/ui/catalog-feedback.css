@@ -1,0 +1,74 @@
+.shop-feedback > .notice-stack {
+  padding: 0.25rem;
+  overflow-x: clip;
+  scrollbar-width: none;
+}
+
+.shop-feedback .notice {
+  animation-name: shop-notice-enter;
+}
+
+.shop-feedback .notice--exiting {
+  animation-name: shop-notice-exit;
+}
+
+.shop-feedback .notice--success {
+  border-color: var(--color-selection-accent);
+  background: var(--color-success-surface);
+  color: var(--color-success-text);
+}
+
+.shop-feedback .notice--info {
+  background: color-mix(
+    in srgb,
+    var(--color-info-accent) 10%,
+    var(--color-surface)
+  );
+  color: var(--color-info-accent);
+}
+
+.shop-feedback .notice--error {
+  color: var(--color-error-text);
+}
+
+.shop-feedback .notice p:empty {
+  display: none;
+}
+
+.shop-feedback .notice strong::before {
+  display: inline-block;
+  margin-inline-end: 0.45rem;
+  font-weight: 800;
+}
+
+.shop-feedback .notice--success strong::before {
+  content: "✓";
+}
+
+.shop-feedback .notice--error strong::before {
+  content: "−";
+}
+
+.shop-feedback .notice--info strong::before {
+  content: "↗";
+}
+
+@keyframes shop-notice-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+
+@keyframes shop-notice-exit {
+  to {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shop-feedback .notice {
+    animation: none;
+  }
+}

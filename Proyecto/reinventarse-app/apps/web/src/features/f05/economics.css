@@ -1,0 +1,204 @@
+.f05-page,
+:is(.f05-page, .movement-consultation) .economic-panel {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.f05-page .economic-grid,
+:is(.f05-page, .movement-consultation) .economic-figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: 0.75rem;
+}
+
+:is(.f05-page, .movement-consultation) .economic-figures {
+  margin: 0;
+}
+
+:is(.f05-page, .movement-consultation) .economic-figures > div,
+:is(.f05-page, .movement-consultation) .economic-list > li {
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 0.75rem;
+  padding: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+:is(.f05-page, .movement-consultation) .economic-figures dd {
+  margin: 0.25rem 0 0;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
+
+:is(.f05-page, .movement-consultation) .economic-list {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+:is(.f05-page, .movement-consultation) .economic-list > li {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+:is(.f05-page, .movement-consultation) .economic-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem;
+}
+
+:is(.f05-page, .movement-consultation) .economic-actions .form-field {
+  flex: 1 1 12rem;
+}
+
+:is(.f05-page, .movement-consultation) .button {
+  width: fit-content;
+  max-width: 100%;
+  white-space: normal;
+}
+
+:is(.f05-page, .movement-consultation) :is(h1, h2, h3, p) {
+  margin-block: 0;
+  overflow-wrap: anywhere;
+}
+
+.f05-page .economic-sale-quote {
+  container-type: inline-size;
+}
+
+.f05-page
+  .economic-sale-quote
+  > :is(.economic-figures, .economic-payment-method) {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.f05-page .economic-payment-method > .form-field {
+  grid-column: -2 / -1;
+  min-width: 0;
+}
+
+@container (max-width: 48rem) {
+  .f05-page
+    .economic-sale-quote
+    > :is(.economic-figures, .economic-payment-method) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 24rem) {
+  .f05-page
+    .economic-sale-quote
+    > :is(.economic-figures, .economic-payment-method) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+:is(.f05-page, .movement-consultation) .economic-calculator-disclosure > summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+
+:is(.f05-page, .movement-consultation)
+  .economic-calculator-disclosure[open]:not(.disclosure-motion)
+  > summary {
+  margin-bottom: 1rem;
+}
+
+:is(.f05-page, .movement-consultation)
+  .economic-calculator-disclosure.disclosure-motion > :not(summary) {
+  margin-block-start: 1rem;
+}
+
+:is(.f05-page, .movement-consultation) .economic-calculator-disclosure > .surface-card {
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+}
+
+.correction-dialog {
+  width: min(calc(100% - 2rem), 44rem);
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  color: var(--color-text);
+}
+
+.correction-dialog::backdrop {
+  background: var(--color-overlay-dialog);
+}
+
+.confirm-dialog.correction-dialog[open] {
+  opacity: 1;
+  transform: none;
+}
+
+.correction-fields {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.correction-comparison {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+.correction-comparison :is(th, td) {
+  padding: 0.5rem 0.25rem;
+  border-bottom: 1px solid var(--color-border-subtle);
+  vertical-align: top;
+}
+
+.correction-comparison .correction-comparison__unchanged {
+  color: var(--color-text-muted);
+}
+
+.f05-page .economic-filter-fields,
+.f05-page .economic-card-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  align-items: start;
+  gap: 0.75rem;
+}
+
+.f05-page .economic-card-list > li {
+  background: var(--color-surface-raised);
+}
+
+:is(.f05-page, .movement-consultation) .economic-state--void {
+  background: var(--color-error-surface);
+  color: var(--color-error-text);
+}
+
+:is(.f05-page, .movement-consultation)
+  :is(
+    .economic-state--price,
+    .economic-state--opening,
+    .economic-state--withdrawal,
+    .economic-state--cash,
+    .economic-state--blocked
+  ) {
+  background: var(--color-warning-surface);
+  color: var(--color-warning-accent);
+}
+
+:is(.f05-page, .movement-consultation)
+  :is(.economic-state--exchange, .economic-state--replacement) {
+  background: var(--color-surface-neutral);
+  color: var(--color-info-accent);
+}
+.wrapped-ars-part {
+  white-space: nowrap;
+}
+
+.movement-consultation .consult-footer > .consult-export {
+  flex: 0 1 auto;
+}
+
